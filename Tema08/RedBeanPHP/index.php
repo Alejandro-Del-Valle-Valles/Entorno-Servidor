@@ -1,3 +1,3 @@
 <?php
-header('Location: ./php/Ejercicio00.php');
+header('Location: Personas/menu.html');
 ?>

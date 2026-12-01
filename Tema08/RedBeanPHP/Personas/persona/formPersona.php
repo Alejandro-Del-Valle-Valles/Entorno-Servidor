@@ -28,7 +28,7 @@ R::aliases(['vive' => 'pais', 'nace' => 'pais']);
             Apellido<input type="text" name="apellido" value="<?= $isUpdate ? $persona->apellido : '' ?>"/><br>
         </lable>
         <lable>
-            Teléfono<input type="text" name="telefono" value="<?= $isUpdate ? $persona->tlf : '' ?>"/><br>
+            Teléfono<input type="text" name="tlf" value="<?= $isUpdate ? $persona->tlf : '' ?>"/><br>
         </lable>
 
         <label>
@@ -63,20 +63,44 @@ R::aliases(['vive' => 'pais', 'nace' => 'pais']);
             </select>
         </label>
 
-        //TODO Hacer la parte de aficiones
         <fieldset>
+            <legend>Gustos</legend>
             Aficiones que me gustan:
-            <?php 
-                foreach($aficiones as $aficion) {
-                    if($isUpdate && $aficion->id == $persona->ownGustoList /*Ver como hacer esto*/) {
-                        echo '<option value="' . $pais->id . '" selected>' . $pais->nombre . '</option>';
-                    }
-                    else {
-                        echo '<option value="' . $pais->id . '">' . $pais->nombre . '</option>';
-                    }
+            <?php
+            $checkedGustos = [];
+            if ($isUpdate) {
+                foreach ($persona->ownGustoList as $gusto) {
+                    $checkedGustos[] = $gusto->aficion->id;
                 }
+            }
+
+            foreach ($aficiones as $aficion) {
+                $checked = in_array($aficion->id, $checkedGustos);
+                echo $aficion->nombre . ': ';
+                echo '<input type="checkbox" name="gustos[]" value="' . $aficion->id . '" ' . ($checked ? 'checked' : '') . '>';
+            }
             ?>
         </fieldset>
+
+        <fieldset>
+            <legend>Odios</legend>
+            Aficiones que odio:
+            <?php
+            $checkedOdio = [];
+            if ($isUpdate) {
+                foreach ($persona->ownOdioList as $odio) {
+                    $checkedOdio[] = $odio->aficion->id;
+                }
+            }
+
+            foreach ($aficiones as $aficion) {
+                $checked = in_array($aficion->id, $checkedOdio);
+                echo $aficion->nombre . ': ';
+                echo '<input type="checkbox" name="odios[]" value="' . $aficion->id . '" ' . ($checked ? 'checked' : '') . '>';
+            }
+            ?>
+        </fieldset>
+        <input type="submit" value="Crear">
     </form>
     <button onclick="window.location.href='indexPersonas.php';">Volver</button>
 </body>
