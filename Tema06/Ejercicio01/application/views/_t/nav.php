@@ -12,9 +12,9 @@
 				Listados
 			</a>
 			<ul class="dropdown-menu ">
-				<li><a class="dropdown-item" href="<?= base_url() ?>pais/list">Países</a></li>
-				<li><a class="dropdown-item" href="<?= base_url() ?>aficion/list">Aficiones</a></li>
-				<li><a class="dropdown-item" href="<?= base_url() ?>persona/list">Personas</a></li>
+				<li><a class="dropdown-item" href="<?= base_url() ?>pais/">Países</a></li>
+				<li><a class="dropdown-item" href="<?= base_url() ?>aficion/">Aficiones</a></li>
+				<li><a class="dropdown-item" href="<?= base_url() ?>persona/">Personas</a></li>
 			</ul>
 		</li>
 		<!--

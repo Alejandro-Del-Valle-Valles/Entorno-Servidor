@@ -21,6 +21,7 @@ class Pais_model extends CI_Model {
     }
 
     public function update($data) {
+        
         $pais = R::load('pais', $data['id']);
         $pais->nombre = $data['name'];
         return R::store($pais);
