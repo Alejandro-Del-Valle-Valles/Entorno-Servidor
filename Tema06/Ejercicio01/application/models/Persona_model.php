@@ -16,13 +16,13 @@ class Persona_model extends CI_Model {
 
     public function create($data) {
         $persona = R::dispense('persona');
-        $vive = R::load('pais', $data['idLive']);
-        $nace = R::load('pais', $data['idBorn']) ;
-        $gustos = $data['likes'];
-        $odios = $data['dislikes'];
+        $vive = R::load('pais', $data['idVive']);
+        $nace = R::load('pais', $data['idNace']) ;
+        $gustos = $data['idGustos'];
+        $odios = $data['idOdios'];
 
-        $persona->nombre = $data['name'];
-        $persona->apellido = $data['surname'];
+        $persona->nombre = $data['nombre'];
+        $persona->apellido = $data['apellido'];
         $persona->tlf = $data['tlf'];
         $persona->vive = $vive;
         $persona->nace = $nace;
@@ -50,13 +50,13 @@ class Persona_model extends CI_Model {
 
     public function update($data) {
         $persona = R::load('persona', $data['id']);
-        $vive = R::load('pais', $data['idLive']);
-        $nace = R::load('pais', $data['idBorn']) ;
-        $gustos = $data['likes'];
-        $odios = $data['dislikes'];
+        $vive = R::load('pais', $data['idVive']);
+        $nace = R::load('pais', $data['idNace']) ;
+        $gustos = $data['idGustos'];
+        $odios = $data['idOdios'];
 
-        $persona->nombre = $data['name'];
-        $persona->apellido = $data['surname'];
+        $persona->nombre = $data['nombre'];
+        $persona->apellido = $data['apellido'];
         $persona->tlf = $data['tlf'];
         $persona->vive = $vive;
         $persona->nace = $nace;
@@ -83,7 +83,7 @@ class Persona_model extends CI_Model {
     }
 
     public function delete($id) {
-        $persona = R::load('pais', $id);
+        $persona = R::load('persona', $id);
         return R::trash($persona );
     }
 }
