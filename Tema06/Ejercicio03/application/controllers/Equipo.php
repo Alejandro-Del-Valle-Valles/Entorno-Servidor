@@ -19,8 +19,11 @@ class Equipo extends CI_Controller {
         $data = [
             'nombre' => $this->input->post('nombre')
         ];
-        $this->Equipo_model->create($data);
-        frame($this, 'home/landing');
+        if ($this->Equipo_model->create($data)) {
+            prg('Equipo creado correctamente', 'equipo/list', 'success');
+        } else {
+            prg('No se pudo crear el quipo. Comprueba que el nombre no esté repetido.', 'equipo/create_view');
+        }
     }
 }
 ?>

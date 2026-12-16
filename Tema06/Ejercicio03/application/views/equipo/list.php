@@ -17,6 +17,6 @@
         </table>
     </div>
     <div class="row">
-        <a class="btn btn-primary" href="<?= base_url() .'home/index' ?>">Volver</a>
+        <a class="btn btn-primary" href="<?= base_url() ?>">Volver</a>
     </div>
 </div>
